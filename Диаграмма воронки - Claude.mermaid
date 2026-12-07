@@ -1,0 +1,37 @@
+flowchart TB
+    subgraph TRAFFIC["ТРАФИК - Аня и Маша"]
+        SEO["SEO-врезки в статьях Контура\n6K показов в день\nCTR 0.39%"]
+        VK["Лид-формы ВКонтакте\n100 лидов в мес, CPL 2000р\nЗаблокировано юристами"]
+        RET["Ретаргет РСЯ\nЗапуск на след неделе"]
+        BELL["Колокольчик\nРассылка по базе ЦА\nЖдем выгрузку"]
+    end
+
+    subgraph CR1["CR1 КОНВЕРСИЯ В ЗАЯВКУ - Слава"]
+        LANDING["Лендинг Услуги бухгалтера\nCR1 = 8%\nПересборка в работе"]
+    end
+
+    subgraph BLACKHOLE["CR2 ЧЕРНАЯ ДЫРА - Партнеры"]
+        PARTNERS["10 партнеров-бухгалтерий\nCR2 = 2%\nДанные вручную"]
+        MATCH["Match: контрактация\nНе отслеживается"]
+        EXTPAY["Оплата Экстерна\nНеуправляемый процесс"]
+    end
+
+    SALE["ЦЕЛЬ: Продажа Контур.Экстерн"]
+
+    SEO -->|"24 клика в день"| LANDING
+    VK -.->|"заблокировано"| LANDING
+    RET -.->|"не запущено"| LANDING
+    BELL -.->|"не запущено"| LANDING
+
+    LANDING -->|"8% в заявку"| PARTNERS
+    PARTNERS --> MATCH
+    MATCH --> EXTPAY
+    EXTPAY -->|"2%"| SALE
+
+    style BLACKHOLE fill:#ff000020,stroke:#ff0000,stroke-width:3px
+    style TRAFFIC fill:#0066ff10,stroke:#0066ff
+    style CR1 fill:#ffaa0010,stroke:#ffaa00
+    style SALE fill:#00aa0030,stroke:#00aa00,stroke-width:2px
+    style VK stroke:#ff0000,stroke-dasharray: 5 5
+    style MATCH fill:#ffcccc,stroke:#ff0000
+    style EXTPAY fill:#ffcccc,stroke:#ff0000
